@@ -1,0 +1,345 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
+import "../styles/home.css";
+import {
+  phone, viber, email, socials, stops, formats, clubs, weekend, activities,
+  conditions, facts, team, nav, DAY_START, DAY_END,
+} from "../data/site";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const img = (n: string, w: number) => `${base}/img/${n}-${w}.webp`;
+const font = (n: string) => `${base}/fonts/${n}.woff2`;
+const span = DAY_END - DAY_START;
+const ticks = Array.from({ length: span + 1 }, (_, i) => DAY_START + i);
+const pos = (h: number) => ((h - DAY_START) / span).toFixed(5);
+const len = (a: number, b: number) => ((b - a) / span).toFixed(5);
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const title = "Приватні дитячі садочки у Львові — MiniBambini, Трускавецька";
+const description =
+  "Три приватні садочки MiniBambini на вул. Трускавецькій у Львові: повний і подовжений день, міні-садочок, вихідні. Ціни від 11 300 грн/міс.";
+
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "MiniBambini",
+    telephone: "+380962677857",
+    email: email.text,
+    areaServed: "Львів",
+  },
+  ...stops.map((s) => ({
+    "@context": "https://schema.org",
+    "@type": "Preschool",
+    name: s.ldName,
+    telephone: "+380962677857",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: s.street.replace("вул. ", "вул. "),
+      addressLocality: "Львів",
+      addressCountry: "UA",
+    },
+  })),
+];
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" as="font" type="font/woff2" href={font("geologica-cyrillic")} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={font("onest-cyrillic")} crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+
+  <header slot="header" class="site-header" data-header data-rec="R-002,R-110">
+    <div class="container site-header__in">
+      <a class="logo" href="#top" aria-label="MiniBambini — на початок сторінки"><span class="logo__mark" aria-hidden="true"></span></a>
+      <nav class="site-nav" aria-label="Розділи сторінки">
+        <ul>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <a class="site-header__phone" href={phone.tel}>{phone.text}</a>
+        <a class="btn btn--secondary btn--sm site-header__viber" href={viber}><Icon name="viber" size={18} /><span>Viber</span></a>
+        <a class="icon-btn icon-btn--call" href={phone.tel} aria-label="Зателефонувати: +380 96 267 78 57"><Icon name="phone" size={22} /></a>
+        <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="menu" data-burger aria-label="Меню">
+          <span class="burger__open"><Icon name="menu" size={24} /></span>
+          <span class="burger__close"><Icon name="close" size={24} /></span>
+        </button>
+      </div>
+    </div>
+    <div class="menu on-field" id="menu" data-menu>
+      <div class="container menu__in">
+        <nav aria-label="Розділи сторінки (меню)">
+          <ul>
+            {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <div class="menu__cta">
+          <Button href={phone.tel} icon="phone" label="Зателефонувати: +380 96 267 78 57">Зателефонувати</Button>
+          <Button href={viber} variant="secondary" icon="viber">Viber</Button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <Section id="hero" class="hero on-field" rec="R-001,R-102,R-103,R-109,R-201,R-006,R-105,R-106,R-111,R-504">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <h1>Три приватні садочки на Трускавецькій у Львові</h1>
+        <p class="hero__lead">Повний і подовжений день, міні-садочок, догляд у вихідні. Ціни відкриті: від 11&nbsp;300&nbsp;грн/міс.</p>
+        <div class="hero__cta">
+          <Button href={phone.tel} icon="phone" label="Зателефонувати: +380 96 267 78 57">Зателефонувати</Button>
+          <Button href={viber} variant="secondary" icon="viber">Написати у Viber</Button>
+        </div>
+      </div>
+      <ol class="street street--hero" aria-label="Три адреси на вулиці Трускавецькій">
+        {stops.map((s, i) => (
+          <li class="stop" style={`--i:${i}`}>
+            <span class="stop__dot" aria-hidden="true"></span>
+            <div class="stop__body">
+              <span class="stop__num"><span class="visually-hidden">Будинок </span>{s.num}</span>
+              <span class="stop__meta">
+                <span class="stop__street">вул. Трускавецька{s.area !== "Львів" ? <><br />{s.area}</> : ""}</span>
+                <a class="stop__route" href={s.map} target="_blank" rel="noopener" aria-label={`Маршрут до ${s.street}`}>Маршрут <Icon name="arrow" size={16} /></a>
+              </span>
+            </div>
+            <img
+              class="stop__photo"
+              src={img(s.photo, 360)}
+              srcset={`${img(s.photo, 360)} 360w, ${img(s.photo, 720)} 720w`}
+              sizes="180px"
+              width="360" height="450" alt={s.alt}
+              loading="lazy" fetchpriority={i === 0 ? "high" : "auto"} decoding="async"
+              data-rec="R-104,R-206"
+            />
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <Section id="formats" class="formats on-field sec" rec="R-003">
+    <div class="container">
+      <header class="sec-head">
+        <h2>Формати і ціни</h2>
+        <p class="sec-head__lead">Години, харчування і ціна на місяць — в одному місці. Точна ціна для кожної адреси — нижче, у розділі «Садочки».</p>
+      </header>
+      <div class="ruler" data-grow>
+        <div class="ruler__scale" aria-hidden="true">
+          {ticks.map((h) => (
+            <span class:list={["tick", { "tick--major": h === 8 || h === 13 || h === 19 }]} style={`--p:${pos(h)}`} data-end={h === DAY_END ? "" : undefined} data-start={h === DAY_START ? "" : undefined} data-h={pad(h)}></span>
+          ))}
+        </div>
+        <ul class="rows">
+          {formats.map((f, i) => (
+            <li class="row" style={`--i:${i}; --from:${pos(f.from)}; --len:${len(f.from, f.to)}`}>
+              <div class="row__name">
+                <h3>{f.name}</h3>
+                <p>{f.hours} · {f.meal}</p>
+              </div>
+              <div class="row__track" role="img" aria-label={`Години: ${f.hours}`}>
+                <span class="bar"><span class="bar__fill"></span><span class="bar__label">{f.hours}</span></span>
+              </div>
+              <p class="row__price"><strong>{f.price}</strong> <span>грн/міс</span></p>
+            </li>
+          ))}
+          <li class="row row--thin" style={`--i:3; --from:${pos(clubs.from)}; --len:${len(clubs.from, clubs.to)}`}>
+            <div class="row__name">
+              <h3>Гуртки після садочка</h3>
+              <p>{clubs.list}</p>
+            </div>
+            <div class="row__track" role="img" aria-label={`Години: ${clubs.hours}`}>
+              <span class="bar bar--thin"><span class="bar__fill"></span><span class="bar__label">{clubs.hours}</span></span>
+            </div>
+            <p class="row__price row__price--empty"></p>
+          </li>
+          <li class="row row--weekend" style="--i:4">
+            <div class="row__name">
+              <h3>{weekend.name}</h3>
+              <p>{weekend.sub}</p>
+            </div>
+            <div class="row__track row__track--none" aria-hidden="true"></div>
+            <p class="row__price"><strong>{weekend.price}</strong> <span>грн/день</span></p>
+          </li>
+        </ul>
+      </div>
+      <div class="formats__cta">
+        <Button href={phone.tel} icon="phone" label="Запитати про вільне місце: зателефонувати">Запитати про вільне місце</Button>
+        <Button href={viber} variant="secondary" icon="viber">Написати у Viber</Button>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="locations" class="locations sec" rec="R-004,R-203">
+    <div class="container">
+      <header class="sec-head sec-head--paper">
+        <h2>Три садочки на Трускавецькій</h2>
+        <p class="sec-head__lead">Адреси йдуть вулицею в порядку номерів будинків. Ціни — за місяць.</p>
+      </header>
+      <ol class="route">
+        {stops.map((s, i) => (
+          <li class:list={["spot", { "spot--flip": i % 2 === 1 }]} id={`sadochok-${s.id}`}>
+            <span class="spot__dot" aria-hidden="true"></span>
+            <figure class="spot__photo">
+              <img
+                src={img(s.photo, 720)}
+                srcset={`${img(s.photo, 360)} 360w, ${img(s.photo, 720)} 720w`}
+                sizes="(min-width: 1024px) 416px, 100vw"
+                width="720" height="900" alt={s.alt} loading="lazy" decoding="async"
+                data-rec="R-104,R-206"
+              />
+            </figure>
+            <div class="spot__body">
+              <h3 class="spot__title"><span class="spot__area" aria-hidden="true">{s.area === "Львів" ? "вул. Трускавецька" : `${s.area} · вул. Трускавецька`}</span><span class="spot__num" aria-hidden="true">{s.num}</span><span class="visually-hidden">{s.street}</span></h3>
+              <table class="prices">
+                <caption class="visually-hidden">Ціни за адресою {s.street}</caption>
+                <tbody>
+                  {s.prices.map((p) => (
+                    <tr>
+                      <th scope="row">{p.name}</th>
+                      <td>{p.price ? <><strong>{p.price}</strong> <span>грн/міс</span></> : <span class="prices__ask">уточнюйте за телефоном</span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div class="spot__cta">
+                <Button href={phone.tel} icon="phone" label={`Подзвонити щодо садочка на ${s.street}`}>Подзвонити</Button>
+                <Button href={s.map} variant="secondary" icon="route" label={`Маршрут до ${s.street}`} target="_blank" rel="noopener">Маршрут</Button>
+              </div>
+              <p class="spot__more"><FutureLink note="Розділ у розробці">Детальніше про садочок</FutureLink></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <Section id="day" class="day sec" rec="R-008">
+    <div class="container day__grid">
+      <div class="day__intro">
+        <h2>День дитини в MiniBambini</h2>
+        <ul class="day__facts">
+          <li><strong>5-разове</strong> харчування з власної кухні</li>
+          <li><strong>Щоденний</strong> медичний огляд</li>
+        </ul>
+        <div class="day__clubs">
+          <p><strong>Гуртки {clubs.hours}</strong><br />{clubs.list}</p>
+          <p><FutureLink note="Розділ у розробці">Усі гуртки</FutureLink></p>
+        </div>
+      </div>
+      <div class="day__main">
+        <ul class="acts" aria-label="Заняття в програмі">
+          {activities.map((a) => <li>{a}</li>)}
+        </ul>
+        <div class="day__photos">
+          <figure>
+            <img src={img("day-english", 640)} srcset={`${img("day-english", 640)} 640w, ${img("day-english", 1100)} 1100w`} sizes="(min-width: 1024px) 400px, 50vw" width="640" height="427" alt="Заняття з англійської мови: вихователька показує дітям картку" loading="lazy" decoding="async" data-rec="R-104,R-206" />
+          </figure>
+          <figure>
+            <img src={img("day-gym", 640)} srcset={`${img("day-gym", 640)} 640w, ${img("day-gym", 1100)} 1100w`} sizes="(min-width: 1024px) 400px, 50vw" width="640" height="427" alt="Діти на гімнастиці на рожевих килимках" loading="lazy" decoding="async" data-rec="R-104,R-206" />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="care" class="care sec" rec="R-005">
+    <div class="container care__grid">
+      <h2 class="care__title">Умови і безпека</h2>
+      <p class="care__big"><span class="care__num">8–12</span><span class="care__cap">дітей у групі</span></p>
+      <ul class="care__list">
+        {conditions.map((c) => <li>{c}</li>)}
+      </ul>
+      <dl class="care__facts">
+        {facts.map((f) => (
+          <div><dt>{f.l}</dt><dd>{f.n}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </Section>
+
+  <Section id="team" class="team sec" rec="R-005">
+    <div class="container team__head">
+      <h2>Вихователі</h2>
+      <p><FutureLink note="Розділ у розробці">Уся команда</FutureLink></p>
+    </div>
+    <ul class="strip" tabindex="0" aria-label="Вихователі — прокрутіть вбік, щоб побачити всіх">
+      {team.map((t) => (
+        <li class="person">
+          <img src={img(t.photo, 320)} srcset={`${img(t.photo, 320)} 320w, ${img(t.photo, 640)} 640w`} sizes="(min-width: 768px) 240px, 55vw" width="320" height="427" alt={`${t.name}, ${t.role.toLowerCase()}`} loading="lazy" decoding="async" data-rec="R-104,R-206" />
+          <h3>{t.name}</h3>
+          <p class="person__role">{t.role}</p>
+          <p class="person__exp">Досвід: {t.exp}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="contacts" class="contacts on-field sec" rec="R-002,R-107,R-310">
+    <div class="container">
+      <h2>Контакти</h2>
+      <div class="contacts__main">
+        <a class="contacts__phone" href={phone.tel}>{phone.text}</a>
+        <div class="contacts__cta">
+          <Button href={phone.tel} icon="phone" label="Зателефонувати: +380 96 267 78 57">Зателефонувати</Button>
+          <Button href={viber} variant="secondary" icon="viber">Написати у Viber</Button>
+          <Button href={email.href} variant="secondary" icon="mail">{email.text}</Button>
+        </div>
+      </div>
+      <ol class="street street--contacts" aria-label="Адреси садочків на вулиці Трускавецькій">
+        {stops.map((s) => (
+          <li class="stop">
+            <span class="stop__dot" aria-hidden="true"></span>
+            <div class="stop__body">
+              <span class="stop__num"><span class="visually-hidden">Будинок </span>{s.num}</span>
+              <span class="stop__meta">
+                <span class="stop__street">вул. Трускавецька{s.area !== "Львів" ? <><br />{s.area}</> : <><br />Львів</>}</span>
+                <a class="stop__route" href={s.map} target="_blank" rel="noopener" aria-label={`Маршрут до ${s.street}`}>Маршрут <Icon name="arrow" size={16} /></a>
+              </span>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="contacts__social">
+        <span>Ми в соцмережах:</span>
+        {socials.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.name}</a>)}
+      </p>
+    </div>
+  </Section>
+
+  <footer slot="footer" class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo logo--ink" href="#top" aria-label="MiniBambini — на початок сторінки"><span class="logo__mark" aria-hidden="true"></span></a>
+        <p>Мережа приватних дитячих садочків у Львові</p>
+      </div>
+      <div>
+        <h2 class="footer__h">Адреси</h2>
+        <ul>
+          {stops.map((s) => <li>{s.area === "Сокільники" ? `${s.street} (Сокільники)` : s.street}, Львів</li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__h">Зв'язок</h2>
+        <ul>
+          <li><a href={phone.tel}>{phone.text}</a></li>
+          <li><a href={viber}>Viber</a></li>
+          <li><a href={email.href}>{email.text}</a></li>
+          {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__h">Розділи</h2>
+        <ul>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../scripts/motion.ts"></script>
+</Base>

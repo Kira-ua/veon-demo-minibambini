@@ -1,0 +1,10 @@
+---
+import Icon from "./Icon.astro";
+interface Props { href: string; variant?: "primary" | "secondary"; icon?: "phone" | "viber" | "route" | "mail"; class?: string; label?: string; rel?: string; target?: string; }
+const { href, variant = "primary", icon, class: cls, label, rel, target } = Astro.props;
+---
+<a class:list={["btn", `btn--${variant}`, cls]} href={href} aria-label={label} rel={rel} target={target}>
+  {icon && icon !== "route" && <Icon name={icon} size={20} />}
+  <span><slot /></span>
+  {icon === "route" && <Icon name="arrow" size={18} />}
+</a>

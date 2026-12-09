@@ -1,0 +1,68 @@
+/* Hallmark · theme: custom · idea: "Трускавецька, з ранку до вечора: сторінка з двох шкал — номер будинку і година дня" · vibe: "ясно, по-сусідськи, точно, тепло, без декору" · paper #F6F8F3 · accent #F6B407 · faces Geologica/Onest · posture: committed (field #1E5B46 ~35%) · axes light/geometric-sans/chromatic-yellow · hero: зелене поле, H1 з фактом, лінія вулиці з трьома номерами будинків і фото садочків, дзвінок + Viber · nav: якорі + телефон текстом + Viber · footer: світлий, адреси й контакти · signature: лінія вулиці 2Б·123·135 і лінійка дня зі смугами форматів */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, фото клієнта різної якості — кадровані 4:5 і 3:2, без фільтрів; потрібні нові фото для FULL */
+/* Hallmark · waive 23 · accent ≈8.6% of the 1280x800 fold is the glyph area of the three house numbers 2Б·123·135 plus one button, nothing is filled · design/concept.md fixes yellow house numbers on the field as the signature (4,34:1 at ≥56px), approved concept is not changed by Hallmark */
+/* Client design tokens (design/concept.md → veon-concept). */
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/geologica-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/geologica-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/fonts/onest-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/fonts/onest-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  /* colour */
+  --color-bg: #F6F8F3;
+  --color-surface-alt: #E4EEE6;
+  --color-field: #1E5B46;
+  --color-text: #1C2640;
+  --color-text-muted: #485980;
+  --color-on-field-muted: #C9DDD1;
+  --color-brand: #49AF8B;
+  --color-brand-line: #2E8B68;
+  --color-accent: #F6B407;
+  --color-accent-hover: #E0A300;
+  --color-accent-ink: #1C2640;
+  --color-focus: #1C2640;
+  --color-focus-on-field: #F6B407;
+
+  /* type */
+  --font-display: "Geologica", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-xs: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.3125rem;
+  --fs-lg: 1.75rem;
+  --fs-xl: 2.5rem;
+  --fs-2xl: 3.5rem;
+  --fs-h1: 2.125rem;
+  --fs-house: 2.5rem;
+  --fs-h2: 2rem;
+
+  /* space: 8 · 16 · 24 · 32 · 48 · 64 · 96 · 144 */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4rem;
+  --s-7: 6rem;
+  --s-8: 9rem;
+  --space: clamp(1.25rem, 0.2rem + 5vw, 4.75rem);
+  --gap: 1rem;
+  --container: 1280px;
+  --section-y: 4rem;
+  --header-h: 4rem;
+
+  /* shape */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 160ms;
+}
+@media (min-width: 375px) { :root { --fs-h1: 2.5rem; } }
+@media (min-width: 768px) {
+  :root { --fs-h1: clamp(3rem, 5.6vw, 5rem); --fs-house: clamp(3.5rem, 8vw, 7rem); --fs-h2: clamp(2.5rem, 4vw, 3.5rem); --gap: 1.5rem; --header-h: 4.5rem; }
+}
+@media (min-width: 1024px) { :root { --section-y: 6rem; } }
